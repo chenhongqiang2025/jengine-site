@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>JCAI｜辽宁嘉创数智科技有限公司 · AI 数据底座与智能体交付</title>
+<meta name="description" content="辽宁嘉创数智科技有限公司（Jengine 嘉创科技）JCAI 硅基班组：数据标注与采集、智能体、智能短剧、智能电商、具身数据、智能培训六大部门协同。东北本地交付，私有化部署，数据不出域。" />
+<meta name="keywords" content="辽宁嘉创数智,嘉创科技,Jengine,JCAI,AI数据标注,数据采集,点云标注,智能体,AI短剧,AI电商,具身智能,AI培训,辽阳" />
+<meta name="theme-color" content="#00A86B" />
+<meta property="og:title" content="JCAI｜辽宁嘉创数智科技有限公司" />
+<meta property="og:description" content="六个部门，一条交付链：数据标注与采集、智能体、智能短剧、智能电商、具身数据、智能培训。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/img/favicon.png" />
+<link rel="apple-touch-icon" href="assets/img/favicon.png" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ============ 图标库 ============ -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-annotate" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9.5h9M7.5 13h5.5"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8.5V6.5A2.5 2.5 0 0 1 6.5 4h2M15.5 4h2A2.5 2.5 0 0 1 20 6.5v2M20 15.5v2A2.5 2.5 0 0 1 17.5 20h-2M8.5 20h-2A2.5 2.5 0 0 1 4 17.5v-2"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3.2l7 4v9.6l-7 4-7-4V7.2z"/><path d="M12 12.2l7-4M12 12.2v8.6M12 12.2l-7-4"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 24 24"><rect x="4" y="3.6" width="16" height="12.4" rx="3"/><path d="M8.5 7.9v2.4M12 7.9v2.4M15.5 7.9v2.4"/><path d="M12 16v4M9 20h6"/></symbol>
+  <symbol id="i-drama" viewBox="0 0 24 24"><rect x="3.2" y="8.6" width="17.6" height="12" rx="2"/><path d="M3.2 12.6h17.6"/><path d="M8 8.6l1.6-3.2M13 8.6l1.6-3.2M18 8.6l1.6-3.2"/></symbol>
+  <symbol id="i-ecom" viewBox="0 0 24 24"><path d="M6 8.5h12l-1 10.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8z"/><path d="M8.8 8.5V6.6a3.2 3.2 0 0 1 6.4 0v1.9"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><rect x="4.5" y="7.5" width="9.6" height="8" rx="2"/><path d="M8.2 11.5h3.2"/><path d="M14.1 11.5h3.4a2 2 0 0 1 2 2v3.2"/><path d="M6.6 15.5v3.6M12 15.5v3.6"/></symbol>
+  <symbol id="i-academy" viewBox="0 0 24 24"><path d="M2.6 9.2L12 4.8l9.4 4.4-9.4 4.4z"/><path d="M6.2 11.4v4.2c0 1.9 2.6 3.4 5.8 3.4s5.8-1.5 5.8-3.4v-4.2"/><path d="M20 9.9v4.3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.6 3.4L6 13.6h5l-1 7 7.6-10.2h-5z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.4" r="3"/><path d="M3.4 19.8c0-3 2.5-5 5.6-5s5.6 2 5.6 5"/><path d="M16.6 6.2a3 3 0 0 1 0 5.8M18.2 15c2 .8 3.2 2.6 3.2 4.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3.2 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2l7.2 2.8v6c0 4.4-3 7.6-7.2 9-4.2-1.4-7.2-4.6-7.2-9V6z"/><path d="M9 12l2.2 2.2 4-4.2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.4" width="14.4" height="9.6" rx="2.4"/><path d="M8.4 10.4V7.9a3.6 3.6 0 0 1 7.2 0v2.5"/><circle cx="12" cy="15.2" r="1.3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h5M14 7h6M4 17h3M15 17h5"/><circle cx="11.5" cy="7" r="2.2"/><circle cx="13" cy="17" r="2.2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M20.2 12a8.2 8.2 0 1 1-2.6-6"/><path d="M20.4 4.6v4.6h-4.6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.6 3.5h7l4 4v13a1.5 1.5 0 0 1-1.5 1.5H6.6A1.6 1.6 0 0 1 5 20.5v-15A1.6 1.6 0 0 1 6.6 3.5z"/><path d="M13.2 3.5v4.4h4.4"/><path d="M8.4 16.6h7.2M8.4 13h5"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M4.6 12h14.4M13 5.8l6.2 6.2-6.2 6.2"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
+</svg>
+
+<!-- ============ 顶部导航 ============ -->
+<header class="site-nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Jengine 嘉创科技 · 辽宁嘉创数智科技有限公司">
+      <img src="assets/img/logo-jengine.png" alt="Jengine 嘉创科技 · 辽宁嘉创数智科技有限公司" class="brand-logo" />
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#depts">六大部门</a>
+      <a href="#abilities">核心能力</a>
+      <a href="#why">为什么选择</a>
+      <a href="#trust">安全保障</a>
+      <a href="#trial">联系我们</a>
+    </nav>
+    <div class="nav-act">
+      <a class="btn btn-sm" href="#trial">预约演示</a>
+      <button class="burger" id="burger" aria-label="展开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ 首屏 ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="dots dots-tr"></span>
+    <svg class="waves" viewBox="0 0 1440 720" preserveAspectRatio="none">
+      <path class="w1" d="M0,300 C180,250 360,340 620,318 C880,296 1080,232 1440,286 L1440,720 L0,720 Z"/>
+      <path class="w2" d="M0,392 C240,330 470,436 740,404 C1010,372 1220,318 1440,368 L1440,720 L0,720 Z"/>
+      <path class="w3" d="M0,470 C220,420 480,520 780,486 C1060,454 1260,406 1440,452 L1440,720 L0,720 Z"/>
+      <path class="wline" d="M0,346 C200,296 380,376 640,352 C900,328 1100,268 1440,320"/>
+    </svg>
+  </div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse"></span>JCAI · 硅基班组<span class="sl">/</span>辽宁嘉创数智</p>
+      <h1 class="hero-title">AI 数据底座<br />与智能体交付</h1>
+      <p class="hero-lead">
+        JCAI 是辽宁嘉创数智打造的「硅基班组」——标注、采集、智能体、短剧、电商、具身、实训，
+        六个专职部门在同一条交付链上。一句话交代清楚，剩下的交给 JCAI。
+      </p>
+      <div class="hero-btns">
+        <a class="btn" href="#trial">立即体验<svg class="ic btn-ic"><use href="#i-arr"/></svg></a>
+        <a class="btn btn-ghost" href="#depts">看六大部门</a>
+      </div>
+      <ul class="hero-facts">
+        <li><b>6</b><span>专职部门</span></li>
+        <li><b>24h</b><span>需求响应</span></li>
+        <li><b>0</b><span>数据出域</span></li>
+      </ul>
+    </div>
+
+    <aside class="hero-panel" aria-label="JCAI 工作台任务示例">
+      <div class="hp-head">
+        <span class="hp-title"><svg class="ic"><use href="#i-agent"/></svg>JCAI 工作台</span>
+        <span class="hp-live"><i></i>运行中</span>
+      </div>
+      <div class="hp-body">
+        <div class="hp-msg">
+          <span class="who">项目方</span>
+          <p>把这批无人机航拍的点云标完，12 类目标，先跑一遍质检，今天要交付。</p>
+        </div>
+        <ul class="hp-steps">
+          <li class="done"><span class="mark"><svg class="ic"><use href="#i-tick"/></svg></span>
+            <div><b>理解需求</b><em>3D 点云 · 12 类目标 · 今日交付</em></div></li>
+          <li class="done"><span class="mark"><svg class="ic"><use href="#i-tick"/></svg></span>
+            <div><b>自主规划</b><em>拆成 4 个子任务，分配给数标部</em></div></li>
+          <li class="now"><span class="mark"><i class="spin"></i></span>
+            <div><b>执行标注</b><em>2,140 帧 · 双人交叉质检</em>
+              <span class="bar"><i style="width:78%"></i></span>
+            </div></li>
+          <li class="wait"><span class="mark"><i class="dot"></i></span>
+            <div><b>交付成果</b><em>可训数据集 + 质检报告</em></div></li>
+        </ul>
+      </div>
+      <div class="hp-foot">
+        <div><b>2,140</b><span>帧已交付</span></div>
+        <div><b>98.6%</b><span>合格率</span></div>
+        <div><b>当天</b><span>交付周期</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 品牌介绍 ============ -->
+<section class="sec intro">
+  <div class="wrap center narrow">
+    <p class="kicker">JCAI · JENGINE</p>
+    <h2 class="h2">辽宁嘉创数智 · 硅基班组</h2>
+    <p class="lead">
+      JCAI 面向东北的人工智能产业，用「碳基人判断、硅基员工执行」的方式交付业务：
+      从一份可训练的数据集，到一套能上岗的智能体，再到一条能投流的片子。
+    </p>
+    <div class="intro-marks">
+      <span>数据标注</span><i></i><span>数据采集</span><i></i><span>智能体</span><i></i>
+      <span>短剧</span><i></i><span>电商</span><i></i><span>具身</span><i></i><span>培训</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 轻松完成各项工作 ============ -->
+<section class="sec works">
+  <div class="wrap center narrow">
+    <h2 class="h2">JCAI 轻松快速完成各项工作</h2>
+    <p class="lead">
+      无论是数据标注与采集、智能体搭建，还是短剧与电商内容生产，JCAI 都能轻松完成——
+      业务人员把要做的事交代清楚，剩下的 JCAI 自己完成。
+    </p>
+  </div>
+  <div class="wrap steps-grid">
+    <article class="step reveal">
+      <span class="num">01</span>
+      <h3>理解意图</h3>
+      <p>听懂业务问题：是要标数据、要智能体、要片子，还是要一份可直接发出的物料。</p>
+    </article>
+    <article class="step reveal">
+      <span class="num">02</span>
+      <h3>自主规划</h3>
+      <p>复杂需求自动拆成任务，按部门产能排期，把质检规则和交付标准一并定好。</p>
+    </article>
+    <article class="step reveal">
+      <span class="num">03</span>
+      <h3>交付成果</h3>
+      <p>当天出结果：数据集、智能体、成片或报告，附质检记录与使用说明。</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 一句话，把活干完 ============ -->
+<section class="sec bigline">
+  <div class="wrap center">
+    <h2 class="big-h2">一句话，把活干完</h2>
+    <p class="big-sub">标数据 · 采场景 · 搭智能体 · 出内容</p>
+  </div>
+  <div class="wrap grid-2">
+    <article class="feature reveal">
+      <span class="ficon"><svg class="ic"><use href="#i-annotate"/></svg></span>
+      <h3>智能标注</h3>
+      <p>口述需求，秒出排产</p>
+    </article>
+    <article class="feature reveal">
+      <span class="ficon"><svg class="ic"><use href="#i-scan"/></svg></span>
+      <h3>智能采集</h3>
+      <p>一句话生成采集方案</p>
+    </article>
+    <article class="feature reveal">
+      <span class="ficon"><svg class="ic"><use href="#i-agent"/></svg></span>
+      <h3>智能体搭建</h3>
+      <p>业务问答，一触即用</p>
+    </article>
+    <article class="feature reveal">
+      <span class="ficon"><svg class="ic"><use href="#i-drama"/></svg></span>
+      <h3>内容生产</h3>
+      <p>短剧电商，当日成片</p>
+    </article>
+  </div>
+  <div class="wrap center">
+    <a class="pill" href="#trial">东北本地交付，当天排产</a>
+  </div>
+</section>
+
+<!-- ============ 八大能力 ============ -->
+<section class="sec abilities" id="abilities">
+  <div class="wrap center narrow">
+    <h2 class="h2">JCAI 都有哪些能力</h2>
+    <p class="lead">
+      把要做的事用一句话说清楚，JCAI 自己判断该找哪个部门，也能几个部门连着用——
+      数据、结论与成片直接给出。
+    </p>
+  </div>
+  <div class="stage">
+    <div class="wrap center">
+      <h3 class="stage-h3">八大能力</h3>
+      <p class="stage-sub">基于 JCAI 智能体平台构建</p>
+    </div>
+    <div class="wrap grid-4 ability-grid">
+      <div class="ability reveal"><span class="aicon"><svg class="ic"><use href="#i-annotate"/></svg></span><div class="a-text"><h4>智能标注</h4><p>2D/3D/文本/语音，双人交叉质检</p></div></div>
+      <div class="ability reveal"><span class="aicon"><svg class="ic"><use href="#i-scan"/></svg></span><div class="a-text"><h4>智能采集</h4><p>采集方案、场地与设备，一天排定</p></div></div>
+      <div class="ability reveal"><span class="aicon"><svg class="ic"><use href="#i-cube"/></svg></span><div class="a-text"><h4>3D 点云</h4><p>自动驾驶与机器人场景标注</p></div></div>
+      <div class="ability reveal"><span class="aicon"><svg class="ic"><use href="#i-agent"/></svg></span><div class="a-text"><h4>智能体</h4><p>私有化部署，接通企业知识与系统</p></div></div>
+      <div class="ability reveal"><span class="aicon"><svg class="ic"><use href="#i-drama"/></svg></span><div class="a-text"><h4>短剧生成</h4><p>剧本、分镜、多语种字幕批量出片</p></div></div>
+      <div class="ability reveal"><span class="aicon"><svg class="ic"><use href="#i-ecom"/></svg></span><div class="a-text"><h4>电商内容</h4><p>商品图、短视频、直播话术与客服</p></div></div>
+      <div class="ability reveal"><span class="aicon"><svg class="ic"><use href="#i-robot"/></svg></span><div class="a-text"><h4>具身数据</h4><p>真机操作与轨迹标注，仿真闭环</p></div></div>
+      <div class="ability reveal"><span class="aicon"><svg class="ic"><use href="#i-academy"/></svg></span><div class="a-text"><h4>智能培训</h4><p>课程、题库、实训环境与考核</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 六大部门 ============ -->
+<section class="sec depts" id="depts">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">六大部门 · SIX DEPARTMENTS</p>
+      <h2 class="h2">六个部门，一条交付链</h2>
+      <p class="lead">从原始数据到可运行的智能体，每个部门都能单独接单，也能组队交付。</p>
+    </div>
+    <div class="dept-grid">
+
+      <article class="dept reveal">
+        <div class="dept-top"><span class="dnum">01</span><span class="dcode">DATA</span></div>
+        <span class="dicon"><svg class="ic"><use href="#i-annotate"/></svg></span>
+        <h3>数标部<em>标注 · 采集 · 质检</em></h3>
+        <p class="dpos">AI 的石油，从这里开采。</p>
+        <p class="ddesc">2D/3D 图像、文本、语音与点云的全模态标注与采集，规模化人力配合双人交叉质检，产能按项目弹性扩编。</p>
+        <ul class="dlist"><li>全模态标注</li><li>3D 点云 / 自动驾驶</li><li>采集与质检闭环</li></ul>
+        <div class="dfoot"><span>交付物</span><b>可训数据集</b></div>
+      </article>
+
+      <article class="dept reveal">
+        <div class="dept-top"><span class="dnum">02</span><span class="dcode">AGENT</span></div>
+        <span class="dicon"><svg class="ic"><use href="#i-agent"/></svg></span>
+        <h3>智能体部<em>Agent 工程与交付</em></h3>
+        <p class="dpos">把业务流程，装进一个智能体。</p>
+        <p class="ddesc">基于私有化运行时的企业级智能体定制：接入企业知识与系统接口，权限按人收口，数据不出域，可从单个岗位铺到一个部门。</p>
+        <ul class="dlist"><li>知识库问答</li><li>流程与台账自动化</li><li>私有化部署</li></ul>
+        <div class="dfoot"><span>交付物</span><b>可上岗智能体</b></div>
+      </article>
+
+      <article class="dept reveal">
+        <div class="dept-top"><span class="dnum">03</span><span class="dcode">DRAMA</span></div>
+        <span class="dicon"><svg class="ic"><use href="#i-drama"/></svg></span>
+        <h3>智能短剧部<em>剧情生产与发行</em></h3>
+        <p class="dpos">一天一条片子，把成本砍下来。</p>
+        <p class="ddesc">从剧本、分镜、角色一致性到成片交付，短剧与品牌片全流程生产，支持多语种字幕与批量投流素材。</p>
+        <ul class="dlist"><li>剧本与分镜</li><li>角色一致性成片</li><li>多语种版本</li></ul>
+        <div class="dfoot"><span>交付物</span><b>可投流成片</b></div>
+      </article>
+
+      <article class="dept reveal">
+        <div class="dept-top"><span class="dnum">04</span><span class="dcode">E-COM</span></div>
+        <span class="dicon"><svg class="ic"><use href="#i-ecom"/></svg></span>
+        <h3>智能电商部<em>内容与店铺运营</em></h3>
+        <p class="dpos">商品图、短视频、客服，一条链。</p>
+        <p class="ddesc">商品视觉与短视频批量生成、直播脚本与话术、店铺客服与选品智能体，交付即可直接上架使用。</p>
+        <ul class="dlist"><li>商品视觉</li><li>短视频与直播</li><li>客服智能体</li></ul>
+        <div class="dfoot"><span>交付物</span><b>可上架素材</b></div>
+      </article>
+
+      <article class="dept reveal">
+        <div class="dept-top"><span class="dnum">05</span><span class="dcode">EMBODIED</span></div>
+        <span class="dicon"><svg class="ic"><use href="#i-robot"/></svg></span>
+        <h3>具身部<em>机器人数据与仿真</em></h3>
+        <p class="dpos">让机器人先学会，再上岗。</p>
+        <p class="ddesc">具身智能数据采集与标注：多场景真机操作数据、动作与轨迹标注、仿真环境与训练闭环，支撑机械臂与移动机器人。</p>
+        <ul class="dlist"><li>真机采集</li><li>动作与轨迹标注</li><li>仿真训练数据</li></ul>
+        <div class="dfoot"><span>交付物</span><b>机器人训练集</b></div>
+      </article>
+
+      <article class="dept reveal">
+        <div class="dept-top"><span class="dnum">06</span><span class="dcode">ACADEMY</span></div>
+        <span class="dicon"><svg class="ic"><use href="#i-academy"/></svg></span>
+        <h3>智能培训部<em>实训基地与课程</em></h3>
+        <p class="dpos">把会用 AI 的人，批量造出来。</p>
+        <p class="ddesc">AI 实训基地与课程体系，面向高校、职教与企业在岗人员，结业即上岗；可承接定制化企业内训与人才输出。</p>
+        <ul class="dlist"><li>实训基地</li><li>课程与认证</li><li>企业内训</li></ul>
+        <div class="dfoot"><span>交付物</span><b>可上岗人力</b></div>
+      </article>
+
+    </div>
+    <p class="dept-note">六个部门共用一套质检标准、一套交付模板，和一支项目管理团队。</p>
+  </div>
+</section>
+
+<!-- ============ 表单 ============ -->
+<section class="sec trial" id="trial">
+  <div class="wrap trial-wrap">
+    <div class="trial-copy">
+      <p class="kicker">START HERE</p>
+      <h2 class="h2">留个联系方式</h2>
+      <p class="lead">24 小时内，给你一份能落地的方案：能做什么、怎么做、多久交付。</p>
+      <ul class="trial-points">
+        <li><svg class="ic"><use href="#i-tick"/></svg>免费评估现有数据与业务场景</li>
+        <li><svg class="ic"><use href="#i-tick"/></svg>给出部门组合与排产建议</li>
+        <li><svg class="ic"><use href="#i-tick"/></svg>支持私有化部署，数据不出域</li>
+      </ul>
+    </div>
+    <form class="trial-form" id="trialForm" novalidate>
+      <label class="field">
+        <span class="sr-only">姓名</span>
+        <input type="text" name="name" placeholder="姓名" autocomplete="name" required />
+      </label>
+      <label class="field">
+        <span class="sr-only">手机号</span>
+        <input type="tel" name="phone" placeholder="手机号" inputmode="numeric" maxlength="11" autocomplete="tel" required />
+        <button type="button" class="fill-btn" id="fillPhone">一键填写</button>
+      </label>
+      <label class="field">
+        <span class="sr-only">公司名称</span>
+        <input type="text" name="company" placeholder="公司名称" autocomplete="organization" required />
+      </label>
+      <label class="check">
+        <input type="checkbox" name="agree" id="agree" required />
+        <span>授权并同意<a href="#">《个人信息与隐私保护条款》</a></span>
+      </label>
+      <button type="submit" class="btn btn-block">立即试用</button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      <p class="form-note">我们只用于本次沟通，不对外共享。</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 企业为什么需要 ============ -->
+<section class="sec why" id="why">
+  <div class="wrap center narrow">
+    <h2 class="h2">企业为什么需要它</h2>
+    <p class="lead">
+      我们提供的不只是一套智能工具，而是让碳基人做更有创造力的事，
+      让硅基员工发挥规模化执行的优势。
+    </p>
+  </div>
+  <div class="stage">
+    <div class="wrap center">
+      <h3 class="stage-h3">企业为什么需要 JCAI</h3>
+      <p class="stage-sub">降本增效，把人力放到更值钱的地方</p>
+    </div>
+    <div class="wrap why-list">
+      <div class="why-item reveal">
+        <span class="wt wt-cut">降本</span>
+        <div><h4>重复事务交给硅基员工</h4><p>人从搬数据、拼报表里退出来。</p></div>
+      </div>
+      <div class="why-item reveal">
+        <span class="wt">增效</span>
+        <div><h4>不必排队等 IT、反复对数</h4><p>六个部门在同一条链路上衔接。</p></div>
+      </div>
+      <div class="why-item reveal">
+        <span class="wt">增效</span>
+        <div><h4>交付周期压缩到当天</h4><p>提需求到拿结论，只隔一句话。</p></div>
+      </div>
+      <div class="why-item reveal">
+        <span class="wt">增效</span>
+        <div><h4>人人都有 AI 助理</h4><p>员工专注判断、分析与创造。</p></div>
+      </div>
+    </div>
+    <p class="stage-foot">降本看得见，提效当天兑现</p>
+  </div>
+</section>
+
+<!-- ============ 凭什么敢把业务交给它 ============ -->
+<section class="sec trust" id="trust">
+  <div class="wrap center narrow">
+    <h2 class="h2">选 AI 交付方，先看这四点</h2>
+    <p class="lead">答得对、守得住、长得大——三件事缺一件，AI 就只能停在演示阶段。</p>
+  </div>
+  <div class="stage trust-stage">
+    <div class="wrap center">
+      <h3 class="stage-h3">凭什么敢把业务交给它</h3>
+      <p class="stage-sub">数据不出企业 · 权限按人收口 · 全程可审计</p>
+    </div>
+    <div class="wrap grid-2 trust-grid">
+      <article class="trust-card reveal">
+        <span class="ticon"><svg class="ic"><use href="#i-shield"/></svg></span>
+        <h4>私有化部署</h4>
+        <p>企业机房或自建 VPC，<br />数据一条不出域。</p>
+      </article>
+      <article class="trust-card reveal">
+        <span class="ticon"><svg class="ic"><use href="#i-lock"/></svg></span>
+        <h4>权限按人收口</h4>
+        <p>工号与角色透传，<br />模型不持有数据账号。</p>
+      </article>
+      <article class="trust-card reveal">
+        <span class="ticon"><svg class="ic"><use href="#i-sliders"/></svg></span>
+        <h4>企业自主管理</h4>
+        <p>用户、权限、监控、审计，<br />一个后台管完。</p>
+      </article>
+      <article class="trust-card reveal">
+        <span class="ticon"><svg class="ic"><use href="#i-gear"/></svg></span>
+        <h4>智能体可控</h4>
+        <p>平台持续升级，<br />能力跟着业务长。</p>
+      </article>
+    </div>
+    <p class="stage-foot">数据原地不动，不推倒重来</p>
+  </div>
+</section>
+
+<!-- ============ 深色 CTA ============ -->
+<section class="cta" id="contact">
+  <div class="wrap cta-inner">
+    <div class="cta-copy">
+      <img class="cta-logo" src="assets/img/logo-jengine.png" alt="Jengine 嘉创科技" />
+      <h2>JCAI</h2>
+      <p class="cta-h">轻松构建 AI 原生组织</p>
+      <p class="cta-p">在 AI 时代，让 AI 成为组织里的一员——从一个岗位开始，到一个部门，再到整家企业。</p>
+    </div>
+    <form class="cta-form" id="ctaForm" novalidate>
+      <div class="cta-field">
+        <span class="sr-only">姓名</span>
+        <input type="text" name="name" placeholder="姓名" required />
+      </div>
+      <div class="cta-field">
+        <span class="sr-only">手机号</span>
+        <input type="tel" name="phone" placeholder="手机号" inputmode="numeric" maxlength="11" required />
+      </div>
+      <button type="submit" class="btn btn-light">立即试用</button>
+      <p class="form-msg light" id="ctaMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img class="foot-logo" src="assets/img/logo-jengine.png" alt="Jengine 嘉创科技" />
+      <p class="foot-name">辽宁嘉创数智科技有限公司</p>
+      <p class="foot-desc">东北本地 AI 数据与智能体交付团队。六个专职部门，一条交付链，从数据到智能体一次交付。</p>
+    </div>
+    <div class="foot-col">
+      <h4>六大部门</h4>
+      <ul>
+        <li><a href="#depts">数标部 · 数据标注与采集</a></li>
+        <li><a href="#depts">智能体部</a></li>
+        <li><a href="#depts">智能短剧部</a></li>
+        <li><a href="#depts">智能电商部</a></li>
+        <li><a href="#depts">具身部</a></li>
+        <li><a href="#depts">智能培训部</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>能力与服务</h4>
+      <ul>
+        <li><a href="#abilities">全模态数据标注</a></li>
+        <li><a href="#abilities">3D 点云与自动驾驶数据</a></li>
+        <li><a href="#abilities">私有化智能体部署</a></li>
+        <li><a href="#abilities">AI 短剧与电商内容</a></li>
+        <li><a href="#abilities">具身智能训练数据</a></li>
+        <li><a href="#abilities">AI 实训基地</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>联系我们</h4>
+      <ul class="foot-contact">
+        <li>商务合作<span>bd@jengine.ai</span></li>
+        <li>公司地址<span>辽宁省辽阳市 · 数智产业孵化基地</span></li>
+        <li>工作时间<span>周一至周六 09:00–18:00</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 辽宁嘉创数智科技有限公司</span>
+    <span class="foot-links"><a href="#">隐私条款</a><a href="#">服务条款</a><a href="#top">回到顶部</a></span>
+  </div>
+  <div class="foot-bar">页面信息及服务由辽宁嘉创数智科技有限公司提供</div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
